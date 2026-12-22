@@ -1,23 +1,61 @@
+---
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "../styles/global.css";
+import { siGithub } from "simple-icons";
+const { pageTitle = "Supeem — Peemmapat Sripongsai" } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/webfavi.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Supeem</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Peemmapat Sripongsai (Supeem), software engineer in Bangkok. Products, distributed systems, infrastructure and indie games."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">
+        <img width="29" height="29" src="/mark.svg" alt="" />
+        Supeem
+      </a>
+      <nav aria-label="Main">
+        <a href="/#story">Story</a>
+        <a
+          href="/career/"
+          aria-current={
+            Astro.url.pathname.startsWith("/career") ? "page" : undefined
+          }
+        >
+          Career
+        </a>
+        <a href="/#projects">Projects</a>
+        <a href="/#afk">AFK</a>
+      </nav>
+      <div class="actions">
+        <a aria-label="GitHub" href="https://github.com/SupeemAFK">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <path d={siGithub.path} />
+          </svg>
+        </a>
+        <a href="mailto:peemlomsak@gmail.com" class="button">
+          Get in touch ↗
+        </a>
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <a class="brand" href="/">
+        <img width="24" height="24" src="/mark.svg" alt="" />
+        Supeem
+      </a>
+      <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com ↗</a>
+      <a href="#">Back to top ↑</a>
+    </footer>
+  </body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-		background-color: #252423;
-	}
-</style>

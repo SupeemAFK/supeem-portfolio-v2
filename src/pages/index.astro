@@ -1,12 +1,191 @@
 ---
-import Hero from '../components/Hero';
-import Layout from '../layouts/Layout.astro';
-import "../styles/global.css";
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Frames from "../components/Frames.astro";
+import Hero from "../components/Hero";
+import Layout from "../layouts/Layout.astro";
+import Cluster from "../components/Cluster";
+const games = [
+  "Seub",
+  "CyberMod 2077",
+  "Agent False Protocol",
+  "The Alchemist's Alchemy",
+];
 ---
 
 <Layout>
-	<Hero client:load />
+  <main>
+    <section class="hero">
+      <Hero client:load />
+      <div class="intro">
+        <div class="mono">
+          <i></i> Peemmapat Sripongsai
+        </div>
+        <h1>SUPEEM</h1>
+        <p>
+          Software Engineer <span>/</span> Infrastructure &amp; Distributed
+          Systems
+        </p>
+      </div>
+      <div class="base mono">
+        <span>
+          Bangkok, TH <time id="clock"></time>
+        </span>
+        <a href="#story">↓ Scroll to explore</a>
+        <button id="audio" aria-pressed="false">
+          <svg
+            viewBox="0 0 20 16"
+            width="20"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M2 6v4m4-7v10m4-13v16m4-12v8m4-6v4" />
+          </svg>{" "}
+          Sound <span>off</span>
+        </button>
+      </div>
+    </section>
+    <article id="story">
+      <section class="spread">
+        <div>
+          <small>01 / Origin</small>
+          <h2>It started with terrible FPS.</h2>
+          <Frames />
+        </div>
+        <div>
+          <p>
+            At eleven, I wanted Rust and ARK to run better. I read up on PC
+            parts, made my case to my parents and talked through upgrades with
+            the hardware seller myself.
+          </p>
+          <p>
+            At twelve I tried modding Minecraft. By sixteen I was writing code
+            in earnest. These days I’m Peem, a software engineer in Bangkok
+            building products and the infrastructure behind them.
+          </p>
+          <a class="textlink" href="/career/">
+            Explore my career ↗
+          </a>
+        </div>
+      </section>
+      <section class="system">
+        <small>02 / Infrastructure at Agoda</small>
+        <h2>19 billion messages.</h2>
+        <p>
+          That’s how many Kafka messages the Go consumers I instrumented
+          received in ten days. One question behind my dashboards was simple.
+          How do you spot a consumer that’s alive but doing no work?
+        </p>
+        <Cluster client:load />
+      </section>
+      <section id="projects">
+        <small>03 / Selected projects</small>
+        <h2>On the other end, a person.</h2>
+        {[
+          [
+            "Quevo",
+            "One operator, two simultaneous requests. I’m interested in how a database can enforce a single active ticket across queues.",
+            "SupeemAFK/Quevo",
+            "Go / PostgreSQL",
+          ],
+          [
+            "ComCamp36",
+            "Built the registration flow for 2,000+ users, from the database schema to the form applicants filled out.",
+            "cpe-kmutt-student/comcamp36",
+            "Next.js / NestJS",
+          ],
+          [
+            "EduMotion",
+            "Built a real-time classroom interface with a separate gesture analysis service. Second runner-up at the 2025 National Software Contest.",
+            "SupeemAFK/EdumotionMonorepo",
+            "WebRTC / FastAPI",
+          ],
+        ].map(([name, desc, repo, tools]) => (
+          <a class="project" href={"https://github.com/" + repo}>
+            <div>
+              <h3>{name} ↗</h3>
+              <small>{tools}</small>
+            </div>
+            <p>{desc}</p>
+          </a>
+        ))}
+      </section>
+      <section id="afk" class="spread">
+        <div>
+          <small>04 / After hours</small>
+          <h2 style="font-size:clamp(42px,6vw,92px)">
+            Supeem
+            <wbr />
+            AFK
+          </h2>
+          <p>
+            Peem plus a little wordplay on Supreme became my gaming handle. I
+            still play, watch anime and make indie games for fun.
+          </p>
+        </div>
+        <div>
+          {games.map((game) => (
+            <a
+              class="game"
+              href={
+                "https://supeemafk.itch.io/" +
+                game.toLowerCase().replace("'", "").replaceAll(" ", "-")
+              }
+            >
+              {game} ↗
+            </a>
+          ))}
+        </div>
+      </section>
+      <section>
+        <small>05 / Next</small>
+        <h2>What I’m after</h2>
+        <p>
+          I want to build products people rely on and stay close to the hard
+          problems underneath them. If that sounds like your team, I’d love to
+          hear what you’re building.
+        </p>
+        <a class="textlink" href="mailto:peemlomsak@gmail.com">
+          Get in touch ↗
+        </a>
+      </section>
+    </article>
+  </main>
 </Layout>
+<script>
+  const clock = document.querySelector("time")!;
+  function update() {
+    clock.textContent = new Date().toLocaleTimeString("en-GB", {
+      timeZone: "Asia/Bangkok",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+  update();
+  setInterval(update, 10000);
+  const sound = document.querySelector("#audio")!;
+  let audio: AudioContext | undefined;
+  sound.addEventListener("click", async () => {
+    if (audio) {
+      await audio.close();
+      audio = undefined;
+    } else {
+      audio = new AudioContext();
+      for (const hz of [110, 165, 220, 329.63]) {
+        const osc = audio.createOscillator(),
+          gain = audio.createGain();
+        osc.frequency.value = hz;
+        gain.gain.setValueAtTime(0, audio.currentTime);
+        gain.gain.linearRampToValueAtTime(0.025, audio.currentTime + 0.5);
+        const wave = audio.createOscillator(),
+          amount = audio.createGain();
+        wave.frequency.value = hz / 1200;
+        amount.gain.value = 0.012;
+        wave.connect(amount).connect(gain.gain);
+        wave.start();
+        osc.connect(gain).connect(audio.destination);
+        osc.start();
+      }
+    }
+    sound.setAttribute("aria-pressed", String(!!audio));
+    sound.querySelector("span")!.textContent = audio ? "on" : "off";
+  });
+</script>

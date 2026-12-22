@@ -1,0 +1,254 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {
+  siGo,
+  siKotlin,
+  siTypescript,
+  siPython,
+  siReact,
+  siNestjs,
+  siNextdotjs,
+  siPostgresql,
+  siRedis,
+  siApachekafka,
+  siKubernetes,
+  siDocker,
+  siHelm,
+  siGrafana,
+  siPrometheus,
+  siOpentelemetry,
+} from "simple-icons";
+const stack = [
+  [
+    "Product & APIs",
+    [siGo, siKotlin, siTypescript, siPython, siReact, siNextdotjs, siNestjs],
+  ],
+  ["Storage & messaging", [siPostgresql, siRedis, siApachekafka]],
+  [
+    "Infrastructure",
+    [siKubernetes, siDocker, siHelm, siPrometheus, siGrafana, siOpentelemetry],
+  ],
+] as const;
+const jobs = [
+  [
+    "Agoda",
+    "Software Engineer Intern, Infrastructure",
+    "Aug 2026 – Present",
+    [
+      "Instrumented Go consumers that received about 19 billion Kafka messages in ten days. Separated processing errors from etcd flush failures in logs and metrics.",
+      "Built a hostname lookup endpoint in Go that served roughly 195,000 requests in 30 days. Used exact, case-insensitive matching to avoid similar hostnames.",
+      "Separated QA and production traffic in a Kubernetes inventory pipeline and built Grafana alerts for outages and stalled consumption.",
+      "Configured HAProxy and Keepalived for an Elasticsearch migration and built read-only checks to compare clusters before cutover.",
+    ],
+  ],
+  [
+    "Agoda",
+    "Software Engineer Intern, Full-Stack",
+    "Jun – Aug 2026",
+    [
+      "Cut Kotlin service template validation time from 20 minutes to 8 by replacing FreeMarker generation with Copier.",
+      "Added a sample controller, Swagger documentation, unit tests and integration tests for generated services.",
+    ],
+  ],
+  [
+    "Opsta",
+    "DevOps Engineer Intern",
+    "Dec 2025 – May 2026",
+    [
+      "Provisioned a seven-node RKE2 cluster on Proxmox and automated observability deployment with Helm and shell scripts.",
+      "Migrated observability data and PostgreSQL backups to SeaweedFS. Replaced standalone services with Redis Sentinel and CloudNativePG.",
+      "Deployed services on GCP and built CI/CD pipelines with GitHub Actions, GitLab CI and Jenkins.",
+    ],
+  ],
+] as const;
+---
+
+<Layout pageTitle="Career — Peemmapat Sripongsai">
+  <main class="career">
+    <small>Software Engineer / Bangkok, Thailand</small>
+    <h1>Peemmapat Sripongsai</h1>
+    <p>
+      I build full-stack products and work on reliability across backend
+      services, distributed systems and infrastructure.
+    </p>
+    <div class="contacts">
+      <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a>
+      <a href="https://github.com/SupeemAFK">github.com/SupeemAFK</a>
+      <button class="button" id="print">
+        Print / Save PDF ↓
+      </button>
+    </div>
+    <h2>Experience</h2>
+    {jobs.map(([company, role, date, points]) => (
+      <section class="job">
+        <div>
+          <small>{date}</small>
+          <h3>{company}</h3>
+          <b>{role}</b>
+        </div>
+        <ul>
+          {points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <h2>Tools I use</h2>
+    {stack.map(([category, icons]) => (
+      <section class="stack">
+        <h3>{category}</h3>
+        <div>
+          {icons.map((icon) => (
+            <span>
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d={icon.path} />
+              </svg>
+              {icon.title}
+            </span>
+          ))}
+        </div>
+      </section>
+    ))}
+    <h2>Education</h2>
+    <section class="job">
+      <div>
+        <small>Expected Aug 2028</small>
+        <h3>KMUTT</h3>
+      </div>
+      <p>
+        B.Eng. in Computer Engineering at King Mongkut’s University of
+        Technology Thonburi. GPA 3.71, PETCHRA PRA JOM KLAO Scholar.
+      </p>
+    </section>
+    <a class="textlink" href="/#projects">
+      Selected projects ↗
+    </a>
+  </main>
+</Layout>
+<script>
+  document
+    .querySelector("#print")
+    ?.addEventListener("click", () => window.print());
+</script>
+<style>
+  .career {
+    padding-top: 155px;
+  }
+  .contacts,
+  .stack div,
+  span {
+    display: flex;
+    align-items: center;
+    gap: 16px 28px;
+    flex-wrap: wrap;
+  }
+  .contacts {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .job {
+    align-items: start;
+  }
+  .job,
+  .stack {
+    grid-template-columns: 34% 1fr;
+  }
+  .job small {
+    margin-top: 0;
+  }
+  .job b {
+    display: block;
+    margin-top: 10px;
+  }
+  .career li {
+    font-size: 18px;
+    margin: 0 0 12px;
+    list-style: square;
+    margin-left: 1em;
+  }
+  li::marker {
+    color: var(--red);
+  }
+  .career h2 {
+    margin-top: 70px;
+    font-size: clamp(38px, 4vw, 64px);
+  }
+  .stack h3 {
+    font-size: 25px;
+  }
+  .stack span {
+    gap: 9px;
+    font-weight: 600;
+  }
+  .stack span:hover {
+    color: #bc3500;
+  }
+  @media (max-width: 800px) {
+    .job,
+    .stack {
+      grid-template-columns: 1fr;
+    }
+    .career h1 {
+      font-size: min(14vw, 80px);
+    }
+  }
+  @media print {
+    :global(header),
+    :global(footer),
+    button,
+    .textlink {
+      display: none;
+    }
+    :global(html) {
+      background: white;
+    }
+    .career {
+      padding: 0;
+    }
+    .career h1 {
+      max-width: none;
+      font-size: 26pt;
+      margin: 6pt 0;
+    }
+    .career h2 {
+      font-size: 15pt;
+      margin: 10pt 0 3pt;
+    }
+    .career h3 {
+      font-size: 12pt;
+    }
+    .career p,
+    .career li,
+    .career b,
+    .contacts,
+    .stack,
+    small {
+      font-size: 9pt;
+      margin: 2pt 0;
+      line-height: 1.3;
+    }
+    .career li {
+      margin-left: 12pt;
+    }
+    .job,
+    .stack {
+      grid-template-columns: 26% 1fr;
+      gap: 10pt;
+      padding: 5pt 0;
+      break-inside: avoid;
+    }
+    .stack div,
+    .contacts {
+      gap: 4pt 10pt;
+    }
+    svg {
+      display: none;
+    }
+  }
+</style>

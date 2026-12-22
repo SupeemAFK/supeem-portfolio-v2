@@ -1,13 +1,409 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
-@theme {
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-mono: "Space Mono", monospace;
-
-  --color-lime: #B7FF54;
-  --color-orange: #FF8333;
-  --color-mint: #57F695;
-  --color-cyan: #26F2D5;
-  --color-purple: #A369FF;
+:root {
+  --paper: #f7f5eb;
+  --ink: #171812;
+  --red: #ff531b;
+  --line: #c9c8bc;
+  --pad: 5vw;
+  --mono: "IBM Plex Mono", monospace;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Space Grotesk Variable", sans-serif;
+  scroll-behavior: smooth;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    background-color 0.18s;
+}
+a:hover,
+button:hover,
+nav [aria-current] {
+  color: #bc3500;
+}
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 5px;
+}
+header,
+footer,
+.brand,
+nav,
+.actions,
+.base,
+#audio,
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header,
+footer {
+  padding: 0 4vw;
+  height: 94px;
+  position: relative;
+  z-index: 2;
+  font-weight: 600;
+}
+header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.brand {
+  font-size: 25px;
+  letter-spacing: -1.5px;
+  font-weight: 700;
+  gap: 10px;
+}
+nav {
+  gap: clamp(20px, 3vw, 54px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.actions {
+  gap: 24px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30px;
+  padding: 12px 21px;
+  font-size: 15px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.button:hover {
+  background: var(--red);
+  color: var(--ink);
+}
+.hero {
+  height: 100svh;
+  min-height: 660px;
+  position: relative;
+  text-align: center;
+  isolation: isolate;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  z-index: -1;
+}
+.intro {
+  position: absolute;
+  width: 100%;
+  top: max(122px, 16%);
+  display: grid;
+  justify-items: center;
+  gap: 2svh;
+}
+.mono,
+small {
+  font: 500 13px/1.6 var(--mono);
+}
+.intro .mono {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+i {
+  background: var(--red);
+  width: 9px;
+  height: 9px;
+}
+h1 {
+  font-size: min(18vw, 22svh);
+  line-height: 0.84;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  padding-right: 0.08em;
+}
+.intro p {
+  font-weight: 500;
+  font-size: clamp(16px, 1.55vw, 24px);
+  letter-spacing: -0.04em;
+}
+.intro span {
+  color: var(--red);
+  margin: 0 6px;
+}
+.base {
+  position: absolute;
+  bottom: 4%;
+  width: 100%;
+  color: var(--paper);
+  padding: 0 4vw;
+}
+.base a {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.base :is(a, button):hover,
+.system a:hover {
+  color: var(--red);
+}
+#clock {
+  margin-left: 8px;
+  color: #bbbcb0;
+}
+#audio {
+  gap: 6px;
+  padding: 9px 0;
+}
+#audio svg {
+  margin-right: 5px;
+  color: var(--red);
+}
+article > section,
+.career {
+  padding: clamp(72px, 9vw, 160px) max(7vw, calc((100vw - 1160px) / 2));
+}
+.spread,
+.project,
+.job,
+.stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+h2,
+.career h1 {
+  font-weight: 650;
+  font-size: clamp(48px, 6.7vw, 110px);
+  letter-spacing: -0.073em;
+  line-height: 1;
+  margin: 26px 0;
+  max-width: 15ch;
+}
+h3 {
+  font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+article p,
+.career p,
+.career li {
+  font-size: clamp(18px, 1.48vw, 23px);
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 1em 0;
+}
+small {
+  display: block;
+  margin: 10px 0;
+  color: #964020;
+}
+.textlink,
+.demo a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--red);
+  font-weight: 600;
+}
+.system,
+footer {
+  background: var(--ink);
+  color: var(--paper);
+}
+.system small,
+.flow strong {
+  color: #ff8253;
+}
+.demo {
+  border-block: 1px solid #55554c;
+  margin-top: 52px;
+  padding: 38px 0;
+  scroll-margin: 15vh;
+}
+.demo p {
+  font-size: 16px;
+  margin-bottom: 0;
+}
+.flow {
+  gap: 2vw;
+  padding: 6vh 0;
+  font: 500 clamp(13px, 2.3vw, 30px) var(--mono);
+}
+.wire {
+  flex: 1;
+  height: 9px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 9px,
+    transparent 9px 30px
+  );
+  animation: flow 1s linear infinite;
+}
+.stall {
+  animation-play-state: paused;
+  opacity: 0.3;
+}
+@keyframes flow {
+  to {
+    background-position: 30px;
+  }
+}
+.demo button {
+  border: 1px solid #bbb;
+  margin: 6px 10px 6px 0;
+}
+.project,
+.game,
+.job,
+.stack {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+}
+.game {
+  display: block;
+  font-size: clamp(20px, 2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  border-color: var(--ink);
+}
+#afk {
+  background: var(--red);
+}
+#afk small {
+  color: var(--ink);
+}
+.game:hover {
+  color: white;
+}
+footer {
+  height: auto;
+  padding-block: 42px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+footer a:hover {
+  color: var(--red);
+}
+@media (max-width: 800px) {
+  header {
+    height: 110px;
+    align-items: flex-start;
+    padding-top: 18px;
+  }
+  nav {
+    top: 75px;
+    font-size: 15px;
+    gap: 7vw;
+  }
+  .actions {
+    gap: 15px;
+  }
+  .button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+  .intro {
+    top: 22%;
+    gap: 22px;
+  }
+  .intro p {
+    width: 85%;
+    max-width: 28ch;
+    text-wrap: balance;
+  }
+  .intro span {
+    font-size: 0;
+    display: block;
+  }
+  h1 {
+    font-size: 21vw;
+  }
+  .base {
+    font-size: 11px;
+  }
+  #clock {
+    display: none;
+  }
+  .spread,
+  .project,
+  .job,
+  .stack {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  article > section,
+  .career {
+    padding-inline: 6vw;
+  }
+  .project p,
+  .job p {
+    margin: 0;
+  }
+  .demo button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  .base > span {
+    display: none;
+  }
+  .base a {
+    left: 5%;
+    transform: none;
+  }
+  .base {
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  .wire {
+    animation: none;
+  }
+}
+@media (min-width: 801px) and (max-height: 760px) {
+  .intro {
+    top: 105px;
+    gap: 12px;
+  }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  .intro {
+    top: 130px;
+    gap: 13px;
+  }
+}
+@media (max-width: 800px) {
+  h1 {
+    font-size: min(22vw, 14svh);
+  }
+}
+@media (max-width: 360px) {
+  .brand {
+    font-size: 21px;
+  }
+  .button {
+    padding: 10px;
+  }
+  .actions {
+    gap: 11px;
+  }
+}
+.demo button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.hero {
+  background: linear-gradient(transparent 82%, var(--ink) 82%);
 }
