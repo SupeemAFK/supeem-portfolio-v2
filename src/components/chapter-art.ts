@@ -1,3 +1,4 @@
+import { guide, sceneGuides } from "./gestures";
 import * as T from "three";
 import { valley } from "./valley";
 
@@ -94,11 +95,21 @@ function tools() {
   ];
   const p = pointer(el);
   const icons = document.querySelectorAll<HTMLElement>(".bench .node");
+  const demo = icons.length - 1;
+  const hand = guide(icons[demo], "hold", 100, 20);
+  guide(el, "drag", 28, 64);
+  let demonstrated = false;
+  function pour(i: number, until: number) {
+    icons[source]?.removeAttribute("data-pouring");
+    source = i;
+    icons[i].setAttribute("data-pouring", "");
+    end = until;
+    dirty = true;
+  }
   icons.forEach((node, i) => {
     const start = () => {
-      source = i;
-      end = Infinity;
-      dirty = true;
+      hand.remove();
+      pour(i, Infinity);
     };
     node.addEventListener("pointerdown", start);
     node.addEventListener("keydown", (e) => {
@@ -137,6 +148,16 @@ function tools() {
       }
     },
     () => {
+      const now = performance.now();
+      if (
+        !demonstrated &&
+        hand.isConnected &&
+        !reduce.matches &&
+        el.getBoundingClientRect().top < innerHeight * 0.83
+      ) {
+        pour(demo, now + 540);
+        demonstrated = true;
+      }
       if (source >= 0) {
         const rect = icons[source].getBoundingClientRect();
         const x = Math.floor(
@@ -151,7 +172,10 @@ function tools() {
           field[col + (reduce.matches ? Math.floor(height * 0.4) : 0) * width] =
             3 + (source % 5);
         }
-        if (reduce.matches || performance.now() > end) source = -1;
+        if (reduce.matches || now > end) {
+          icons[source].removeAttribute("data-pouring");
+          source = -1;
+        }
       }
       if (p.down) {
         const x = Math.round((p.x * width) / el.clientWidth),
@@ -186,6 +210,7 @@ function tools() {
     },
   );
 }
+sceneGuides();
 tools();
 for (const el of document.querySelectorAll<HTMLElement>(".stage")) {
   const draw = valley(el, el.parentElement!.id, pointer(el));

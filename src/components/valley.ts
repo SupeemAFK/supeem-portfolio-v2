@@ -269,8 +269,11 @@ export function valley(el: HTMLElement, id: string, p: Input) {
       for (let i = 0; i < 7; i++) {
         const x = 22 + i * 26,
           off = i === offline;
+        const focus = Math.abs(mx - x) < 13 && my > 25 && my < 98;
+        const preview = stamp < 0 && !still && i === 3 && (mx < 0 || mx > 200);
+        const lift = focus ? 5 : preview ? 3 * (1 - Math.cos(t * 2.4)) : 0;
         const y = round(
-          47 + Math.abs(i - 3) * 5 + (1 - entry) * 22 + (off ? 18 : 0),
+          47 - lift + Math.abs(i - 3) * 5 + (1 - entry) * 22 + (off ? 18 : 0),
         );
         roofs.push(y);
         dot(x - 10, y, 0, 21, 92 - y);
@@ -280,7 +283,11 @@ export function valley(el: HTMLElement, id: string, p: Input) {
           dot(x - 6, j + 1, off ? 2 : 5, 7, 2);
           dot(x + 4, j + 1, off ? 10 : 8, 2, 2);
         }
-        dot(x - 11, y, off ? 3 : 6, 23, 3);
+        dot(x - 11, y, focus || preview ? 8 : off ? 3 : 6, 23, 3);
+        if (focus) {
+          dot(x - 11, y + 3, 8, 1, 88 - y);
+          dot(x + 11, y + 3, 8, 1, 88 - y);
+        }
         dot(x - 9, 90, 2, 19, 3);
         if (off) {
           line(x - 3, y - 8, x + 3, y - 2, 10, 2);

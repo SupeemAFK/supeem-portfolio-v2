@@ -145,3 +145,27 @@ test("career and story share the same labeled tool icons", async ({ page }) => {
       ),
   ).toEqual(titles.map((title) => title.trim()));
 });
+
+test.describe("touch gesture hints", () => {
+  test.use({
+    hasTouch: true,
+    viewport: { width: 390, height: 812 },
+    reducedMotion: "reduce",
+  });
+  test("each demonstration retires independently on touch", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const hold = page.locator(".node .gesture.hold");
+    await expect(hold).toBeVisible();
+    await expect(hold).toHaveCSS("animation-name", "none");
+    await page.locator(".node").first().tap();
+    await expect(hold).toHaveCount(0);
+    await expect(page.locator(".sand .gesture.drag")).toBeVisible();
+    const rack = page.locator("#opsta .stage");
+    await expect(rack.locator(".gesture.tap")).toBeVisible();
+    await rack.tap();
+    await expect(rack.locator(".gesture")).toHaveCount(0);
+    await expect(rack).toHaveAttribute("data-hint", /offline/);
+  });
+});

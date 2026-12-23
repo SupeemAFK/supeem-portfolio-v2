@@ -8,7 +8,46 @@
   font-family: "Space Grotesk Variable", sans-serif;
   color: var(--ink);
   background: var(--paper);
-  scrollbar-color: #788d73 var(--paper);
+  --rail: #d4dfc9;
+  --grip: #416750;
+  --grip-hover: var(--ink);
+}
+:root:has(header.over-chapters) {
+  --rail: var(--night);
+  --grip: #78a977;
+  --grip-hover: var(--acid);
+}
+@media (forced-colors: none) {
+  :root {
+    scrollbar-color: var(--grip) var(--rail);
+  }
+  /* Native scrollbar with a square, inset thumb and two pixel notches. */
+  @supports selector(::-webkit-scrollbar) {
+    :root {
+      scrollbar-color: auto;
+    }
+    :root::-webkit-scrollbar {
+      width: 14px;
+    }
+    :root::-webkit-scrollbar-track {
+      background: var(--rail);
+    }
+    :root::-webkit-scrollbar-thumb {
+      min-height: 40px;
+      border: 3px solid var(--rail);
+      border-radius: 0;
+      background: linear-gradient(
+          var(--rail) 0 2px,
+          transparent 2px 5px,
+          var(--rail) 5px
+        )
+        center / 4px 7px no-repeat var(--grip);
+    }
+    :root::-webkit-scrollbar-thumb:hover,
+    :root::-webkit-scrollbar-thumb:active {
+      background-color: var(--grip-hover);
+    }
+  }
 }
 * {
   box-sizing: border-box;
@@ -1200,7 +1239,7 @@ html:not(.ready) .journey footer {
   margin-bottom: 38px;
 }
 [data-hint]::after,
-.sand small {
+.sand-hint {
   position: absolute;
   bottom: -24px;
   left: 0;
@@ -1240,7 +1279,8 @@ html:not(.ready) .journey footer {
   margin-top: 16px;
 }
 .journey #tools .node {
-  cursor: grab;
+  position: relative;
+  cursor: pointer;
 }
 .journey #tools .node:focus-visible {
   outline: 1px dashed var(--acid);
@@ -1251,7 +1291,7 @@ html:not(.ready) .journey footer {
 }
 .home.journey #tools .sand {
   width: 100vw;
-  margin: 24px calc(-1 * var(--pad)) 0;
+  margin: 0 calc(-1 * var(--pad));
   position: relative;
   height: clamp(235px, 36svh, 420px);
   touch-action: pan-y;
@@ -1260,10 +1300,11 @@ html:not(.ready) .journey footer {
 .sand canvas {
   image-rendering: pixelated;
 }
-.sand small {
-  top: 8px;
-  bottom: auto;
-  padding: 0 24px;
+.sand-hint {
+  position: static;
+  display: block;
+  margin-top: 20px;
+  text-wrap: balance;
 }
 .journey #career {
   background: linear-gradient(#101f18, #101f18 74%, transparent);
@@ -1441,8 +1482,8 @@ html:not(.ready) [data-hint] {
     padding-top: 30px;
   }
   .home.journey section#tools > .sand {
-    height: 190px;
-    margin-top: 12px;
+    height: 160px;
+    margin-top: 0;
   }
   .home.journey section#tools > .bench {
     margin: 0;
@@ -1468,7 +1509,7 @@ html:not(.ready) [data-hint] {
     font-size: 11px;
     min-width: 40px;
   }
-  .sand small {
+  .sand-hint {
     font-size: 11px;
   }
 }
@@ -1650,7 +1691,7 @@ html:not(.ready) [data-hint] {
 }
 .journey .jobs .role small,
 .journey [data-hint]::after,
-.journey .sand small {
+.journey .sand-hint {
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1680,4 +1721,202 @@ html:not(.ready) [data-hint] {
 }
 .journey .train-track:active {
   cursor: grabbing;
+}
+
+/* The finger, press marks and direction cues share a single pixel grid. */
+.journey .gesture {
+  position: absolute;
+  z-index: 2;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+  color: var(--acid);
+  filter: drop-shadow(0 2px 0 #091710);
+}
+.gesture::before,
+.gesture::after {
+  content: "";
+  position: absolute;
+}
+.gesture.tap::before,
+.gesture.hold::before {
+  width: 4px;
+  height: 6px;
+  top: -12px;
+  left: -1px;
+  background: currentColor;
+  box-shadow:
+    -10px 5px,
+    -8px 7px,
+    10px 5px,
+    8px 7px;
+}
+.gesture.hold::after {
+  left: -19px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border: 2px dashed currentColor;
+  border-radius: 50%;
+  z-index: -1;
+}
+.gesture:is(.drag, .switch)::before,
+.gesture:is(.drag, .switch)::after {
+  width: 12px;
+  height: 18px;
+  left: -27px;
+  top: 4px;
+  background: currentColor;
+  clip-path: polygon(
+    0 33%,
+    33% 33%,
+    33% 16%,
+    66% 16%,
+    66% 0,
+    100% 0,
+    100% 33%,
+    66% 33%,
+    66% 67%,
+    100% 67%,
+    100% 100%,
+    66% 100%,
+    66% 84%,
+    33% 84%,
+    33% 67%,
+    0 67%
+  );
+}
+.gesture.drag::after {
+  left: 32px;
+  transform: scaleX(-1);
+}
+.gesture.switch::before {
+  left: 0;
+  top: -25px;
+  transform: rotate(90deg);
+}
+.gesture.switch::after {
+  left: 0;
+  top: 38px;
+  transform: rotate(-90deg);
+}
+.node .gesture {
+  margin-left: 6px;
+}
+.journey
+  #tools
+  .node:is(:has(.gesture), :focus-visible, :hover, [data-pouring]) {
+  color: var(--acid);
+}
+.journey #tools .node:is(:hover, :focus-visible) svg {
+  scale: 1.16;
+}
+.journey #tools .node[data-pouring] svg {
+  scale: 0.86;
+}
+.journey .stage {
+  cursor: grab;
+}
+.journey .stage:active {
+  cursor: grabbing;
+}
+.journey :is(#opsta, #infra, #comcamp36) .stage {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey #tools .node svg {
+    transition: scale 0.18s ease-out;
+  }
+  .gesture.tap {
+    animation:
+      press-pixel 2.6s infinite,
+      cue-rest 6s infinite;
+  }
+  .gesture.hold {
+    animation: cue-rest 6s infinite;
+  }
+  @keyframes cue-rest {
+    0%,
+    43%,
+    100% {
+      opacity: 1;
+    }
+    52%,
+    92% {
+      opacity: 0;
+    }
+  }
+  .gesture.hold::after {
+    animation: hold-pixel 2.6s infinite;
+  }
+  .gesture.drag {
+    animation:
+      slide-pixel 3s ease-in-out infinite,
+      cue-rest 6s infinite;
+  }
+  .gesture.switch {
+    animation:
+      switch-pixel 3s ease-in-out infinite,
+      cue-rest 6s infinite;
+  }
+  .sand .gesture.drag {
+    animation-delay:
+      0s,
+      -3s;
+  }
+  @keyframes press-pixel {
+    0%,
+    24%,
+    58%,
+    100% {
+      transform: translateY(-6px);
+    }
+    38%,
+    44% {
+      transform: translateY(2px) scale(0.84);
+    }
+  }
+  @keyframes hold-pixel {
+    0%,
+    75%,
+    100% {
+      scale: 0.72;
+      opacity: 0.4;
+    }
+    35%,
+    55% {
+      scale: 1.14;
+      opacity: 1;
+    }
+  }
+  @keyframes slide-pixel {
+    0%,
+    70%,
+    100% {
+      translate: 0;
+    }
+    25% {
+      translate: -18px;
+    }
+    50% {
+      translate: 18px;
+    }
+  }
+  @keyframes switch-pixel {
+    0%,
+    75%,
+    100% {
+      translate: 0 -12px;
+    }
+    35%,
+    50% {
+      translate: 0 22px;
+    }
+  }
+}
+@media (max-width: 800px) {
+  .journey .gesture {
+    scale: 0.8;
+  }
 }
