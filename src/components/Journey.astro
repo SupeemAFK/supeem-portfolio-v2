@@ -1,0 +1,212 @@
+---
+import { projects, jobs, games, stack } from "../content";
+const { page = "home" } = Astro.props;
+const home = page === "home",
+  career = home || page === "career",
+  about = home || page === "about";
+---
+
+<main class:list={{ home, reader: !home, "resume-page": page === "career" }}>
+  <canvas id="world" aria-hidden="true"></canvas>
+  {home ? (
+    <section class="opening" data-scene="0">
+      <div class="cover">
+        <div class="identity">
+          <p>Peemmapat Sripongsai</p>
+          <h1>Supeem</h1>
+          <p>Software Engineer</p>
+        </div>
+        <div class="edge">
+          <span>Bangkok, TH</span>
+          <span>↓ &nbsp; Scroll to descend</span>
+          <span>13°45′ N &nbsp;100°30′ E</span>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <div class="mast">
+      <small>Peemmapat Sripongsai &nbsp; / &nbsp; Bangkok, TH</small>
+      <h1>
+        {page === "career"
+          ? "Résumé"
+          : page === "about"
+            ? "Hi, I’m Peem."
+            : "Selected projects"}
+      </h1>
+      <p>
+        I build full-stack products and the infrastructure behind them. At Agoda
+        I work on observability and reliability in distributed systems.
+      </p>
+      <div class="links">
+        <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a>
+        <a href="https://github.com/SupeemAFK">GitHub ↗</a>
+      </div>
+    </div>
+  )}
+  {about && (
+    <section id="story" data-scene="1">
+      <div>
+        <h2>It started with a slow PC.</h2>
+        <p>
+          At eleven, I could barely run Rust and ARK. I wanted smoother games,
+          so I learned enough about PC parts to talk upgrades with the guy at
+          the computer shop. Then I had to convince my parents.
+        </p>
+        <p>
+          By twelve I was trying to mod Minecraft. At sixteen, while my friends
+          were finding their thing in music and other hobbies, I found mine in
+          programming.
+        </p>
+        <p>
+          Today I build full-stack products and the distributed systems that
+          keep them running.
+        </p>
+      </div>
+    </section>
+  )}
+  {career && (
+    <>
+      {(home ? [...jobs].reverse() : jobs).map((job) => {
+        const [company, role, date, points] = job;
+        const i = jobs.indexOf(job);
+        return (
+          <section
+            id={i === 2 ? "career" : i === 1 ? "fullstack" : "infra"}
+            data-scene={4 - i}
+          >
+            <div>
+              <small>Experience &nbsp; · &nbsp; {date}</small>
+              <h2 class="company">
+                <img src={"/" + company.toLowerCase() + ".svg#night"} alt={company} />
+              </h2>
+              <h3>{role}</h3>
+              {home && (
+                <strong>{["≈19 billion", "20 → 8 min", "7 nodes"][i]}</strong>
+              )}
+              <ul>
+                {points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+      <section data-scene="4.1" id="education">
+        <div>
+          <small>Education &nbsp; · &nbsp; Expected Aug 2028</small>
+          <h2>Computer Engineering</h2>
+          <p>King Mongkut’s University of Technology Thonburi (KMUTT)</p>
+          <p>
+            B.Eng. · GPA 3.71
+            <br />
+            Petchra Pra Jom Klao Scholar
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+  {(home || page === "projects") &&
+    projects.map(([title, tools, description, url], i) => (
+      <section
+        id={i === 0 ? "work" : title.toLowerCase()}
+        class="project"
+        data-scene={5 + i}
+      >
+        <div>
+          <h2>{title}</h2>
+          <b>{tools}</b>
+          <p>{description}</p>
+          <a href={"https://github.com/" + url}>
+            {i === 2 ? "Read the test" : "Source on GitHub"} ↗
+          </a>
+        </div>
+      </section>
+    ))}
+  {career && (
+    <section id="tools" data-scene="8">
+      <div>
+        <h2>My toolkit</h2>
+        {stack.map(([cat, icons]) => (
+          <div class="tools">
+            <h3>{cat}</h3>
+            <div>
+              {icons.map((icon) => (
+                <span>
+                  <svg
+                    width="21"
+                    height="21"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d={icon.path} />
+                  </svg>
+                  {icon.title}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  {about && (
+    <section id="afk" data-scene="9">
+      <div>
+        <small>After hours</small>
+        <h2>SupeemAFK</h2>
+        <p>
+          I took Peem, my nickname, and borrowed a little from Supreme. Supeem
+          became my name in games, then the name I published them under.
+        </p>
+        <p>
+          My evenings tend to disappear into anime, movies and games. I love
+          Japanese culture, and I’ll happily go from a tiny indie game to a
+          sprawling RPG or a gacha game.
+        </p>
+        <h3>Games I’ve made</h3>
+        <p>
+          Sometimes I end up back at the keyboard, this time building the world
+          I want to play in.
+        </p>
+        {games.map(([title, desc, url]) => (
+          <div class="game">
+            <a href={"https://supeemafk.itch.io/" + url}>{title} ↗</a>
+            <p>{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  <section id="contact" data-scene="10">
+    <div>
+      {home && (
+        <>
+          <h2>Back above ground.</h2>
+          <p>
+            I want to build products people around the world can rely on. I like
+            being close enough to the interface to see what slows someone down,
+            and deep enough in the system to fix it.
+          </p>
+        </>
+      )}
+      <h3>Peemmapat Sripongsai</h3>
+      <div class="links">
+        <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a>
+        <a href="https://github.com/SupeemAFK">GitHub ↗</a>
+        <a href="https://supeemafk.itch.io/">itch.io ↗</a>
+      </div>
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/career/">Résumé</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  import "./world";
+</script>

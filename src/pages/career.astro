@@ -1,254 +1,611 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import {
-  siGo,
-  siKotlin,
-  siTypescript,
-  siPython,
-  siReact,
-  siNestjs,
-  siNextdotjs,
-  siPostgresql,
-  siRedis,
-  siApachekafka,
-  siKubernetes,
-  siDocker,
-  siHelm,
-  siGrafana,
-  siPrometheus,
-  siOpentelemetry,
-} from "simple-icons";
-const stack = [
+import { jobs, stack } from "../content";
+const highlights = [
+  "Monitored 19 billion Kafka messages over ten days.",
+  "Cut validation from 20 to 8 minutes.",
+  "Built a seven-node Kubernetes cluster.",
+];
+const summaries = [
   [
-    "Product & APIs",
-    [siGo, siKotlin, siTypescript, siPython, siReact, siNextdotjs, siNestjs],
-  ],
-  ["Storage & messaging", [siPostgresql, siRedis, siApachekafka]],
-  [
-    "Infrastructure",
-    [siKubernetes, siDocker, siHelm, siPrometheus, siGrafana, siOpentelemetry],
-  ],
-] as const;
-const jobs = [
-  [
-    "Agoda",
-    "Software Engineer Intern, Infrastructure",
-    "Aug 2026 – Present",
-    [
-      "Instrumented Go consumers that received about 19 billion Kafka messages in ten days. Separated processing errors from etcd flush failures in logs and metrics.",
-      "Built a hostname lookup endpoint in Go that served roughly 195,000 requests in 30 days. Used exact, case-insensitive matching to avoid similar hostnames.",
-      "Separated QA and production traffic in a Kubernetes inventory pipeline and built Grafana alerts for outages and stalled consumption.",
-      "Configured HAProxy and Keepalived for an Elasticsearch migration and built read-only checks to compare clusters before cutover.",
-    ],
+    "Instrumented Go consumers handling about 19 billion Kafka messages in ten days. Built Grafana alerts for stalled processing.",
+    "Built a hostname lookup API that served 195,000 requests in 30 days.",
   ],
   [
-    "Agoda",
-    "Software Engineer Intern, Full-Stack",
-    "Jun – Aug 2026",
-    [
-      "Cut Kotlin service template validation time from 20 minutes to 8 by replacing FreeMarker generation with Copier.",
-      "Added a sample controller, Swagger documentation, unit tests and integration tests for generated services.",
-    ],
+    "Cut Kotlin service template validation from 20 minutes to 8 by switching from FreeMarker to Copier.",
+    "Added a sample controller, API docs, unit tests and integration tests.",
   ],
   [
-    "Opsta",
-    "DevOps Engineer Intern",
-    "Dec 2025 – May 2026",
-    [
-      "Provisioned a seven-node RKE2 cluster on Proxmox and automated observability deployment with Helm and shell scripts.",
-      "Migrated observability data and PostgreSQL backups to SeaweedFS. Replaced standalone services with Redis Sentinel and CloudNativePG.",
-      "Deployed services on GCP and built CI/CD pipelines with GitHub Actions, GitLab CI and Jenkins.",
-    ],
+    "Provisioned a seven-node Kubernetes cluster on Proxmox and automated monitoring with Helm.",
+    "Migrated backups to SeaweedFS and deployed Redis Sentinel and CloudNativePG.",
   ],
-] as const;
+];
 ---
 
 <Layout pageTitle="Career — Peemmapat Sripongsai">
-  <main class="career">
-    <small>Software Engineer / Bangkok, Thailand</small>
-    <h1>Peemmapat Sripongsai</h1>
-    <p>
-      I build full-stack products and work on reliability across backend
-      services, distributed systems and infrastructure.
-    </p>
-    <div class="contacts">
-      <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a>
-      <a href="https://github.com/SupeemAFK">github.com/SupeemAFK</a>
-      <button class="button" id="print">
-        Print / Save PDF ↓
-      </button>
-    </div>
-    <h2>Experience</h2>
-    {jobs.map(([company, role, date, points]) => (
-      <section class="job">
-        <div>
-          <small>{date}</small>
-          <h3>{company}</h3>
-          <b>{role}</b>
-        </div>
-        <ul>
-          {points.map((point) => (
-            <li>{point}</li>
-          ))}
-        </ul>
-      </section>
-    ))}
-    <h2>Tools I use</h2>
-    {stack.map(([category, icons]) => (
-      <section class="stack">
-        <h3>{category}</h3>
-        <div>
-          {icons.map((icon) => (
-            <span>
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d={icon.path} />
-              </svg>
-              {icon.title}
-            </span>
-          ))}
-        </div>
-      </section>
-    ))}
-    <h2>Education</h2>
-    <section class="job">
+  <main class="cv">
+    <div class="bio">
+      <h1>Peemmapat Sripongsai</h1>
+      <p>Software engineer in Bangkok, Thailand</p>
       <div>
-        <small>Expected Aug 2028</small>
-        <h3>KMUTT</h3>
+        <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a> &nbsp;{" "}
+        <a href="https://github.com/SupeemAFK">GitHub</a>
       </div>
-      <p>
-        B.Eng. in Computer Engineering at King Mongkut’s University of
-        Technology Thonburi. GPA 3.71, PETCHRA PRA JOM KLAO Scholar.
-      </p>
-    </section>
-    <a class="textlink" href="/#projects">
-      Selected projects ↗
-    </a>
+    </div>
+    <div class="history">
+      {jobs.map(([company, role, date, points], i) => (
+        <section id={["infra", "fullstack", "career"][i]}>
+          <h2 class="company">
+            <img src={"/" + company.toLowerCase() + ".svg"} alt={company} />
+          </h2>
+          <div>
+            <small>{date}</small>
+            <h3>{role}</h3>
+            <p>
+              {summaries[i][0]} <span>{summaries[i][1]}</span>
+            </p>
+            <p class="brief">{highlights[i]}</p>
+            <ul>
+              {points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+    <aside>
+      <section id="education">
+        <small>Expected Aug 2028</small>
+        <h2>B.Eng. Computer Engineering</h2>
+        <p>
+          KMUTT, GPA 3.71 <br />
+          Petchra Pra Jom Klao Scholar
+        </p>
+      </section>
+      <section id="tools">
+        <h2 class="kit-title">Tech stack</h2>
+        {stack.map(([category, icons]) => (
+          <div>
+            <h3>
+              {category === "Data & messaging" ? (
+                <>
+                  Data<span> &amp; messaging</span>
+                </>
+              ) : category === "Game development" ? (
+                <>
+                  Game dev<span>elopment</span>
+                </>
+              ) : (
+                category
+              )}
+            </h3>
+            <div class="kit">
+              {icons.map((icon) => (
+                <span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                  >
+                    <path
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      d={icon.path}
+                    />
+                  </svg>
+                  {icon.title}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+    </aside>
   </main>
 </Layout>
-<script>
-  document
-    .querySelector("#print")
-    ?.addEventListener("click", () => window.print());
-</script>
 <style>
-  .career {
-    padding-top: 155px;
+  :global(body:has(.cv) > header) {
+    position: relative;
+    height: clamp(48px, 8svh, 84px);
+    inset: auto;
+    margin-inline: var(--pad);
   }
-  .contacts,
-  .stack div,
-  span {
-    display: flex;
+  :global(body:has(.cv) .resume-link) {
+    display: none;
+  }
+  :global(body:has(.cv) nav) {
+    position: static;
+    transform: none;
+  }
+  .cv {
+    --space: clamp(10px, 2.1svh, 26px);
+    width: min(92%, 1440px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.85fr 1fr;
+    column-gap: 4vw;
+    font-size: clamp(14px, min(1.2vw, 1.95svh), 19px);
+    line-height: 1.38;
+  }
+  .bio {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 16px 28px;
-    flex-wrap: wrap;
+    padding: var(--space) 0;
+    border-block: 1px solid #93a691;
   }
-  .contacts {
-    font-weight: 600;
-    overflow-wrap: anywhere;
+  .bio div {
+    grid-column: 2;
+    grid-row: 1/3;
   }
-  .job {
+  h1 {
+    font-size: clamp(29px, min(4vw, 6svh), 72px);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+  }
+  .cv :is(p, h2, h3, small) {
+    margin: 0;
+    color: inherit;
+    font-size: 1em;
+    line-height: inherit;
+  }
+  .cv h3,
+  .cv aside h2 {
+    font-size: 1.12em;
+  }
+  .cv p {
+    color: #344f40;
+  }
+  .cv small {
+    font-size: max(11px, 0.78em);
+    color: #48684e;
+  }
+  .history {
+    display: flex;
+    flex-direction: column;
+  }
+  .history section {
+    display: grid;
+    grid-template-columns: 19% 1fr;
+    gap: 7%;
     align-items: start;
+    flex: 1;
+    padding: var(--space) 0;
   }
-  .job,
-  .stack {
-    grid-template-columns: 34% 1fr;
+
+  #tools {
+    border-top: 1px solid #afbeac;
   }
-  .job small {
-    margin-top: 0;
+  .cv .company img {
+    width: 100%;
+    max-width: 156px;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
   }
-  .job b {
-    display: block;
-    margin-top: 10px;
+  .history p {
+    margin-top: 0.38em;
   }
-  .career li {
-    font-size: 18px;
-    margin: 0 0 12px;
-    list-style: square;
-    margin-left: 1em;
+  aside section {
+    padding: var(--space) 0;
   }
-  li::marker {
-    color: var(--red);
+  #tools {
+    display: grid;
+    gap: 0.72em;
+    font-size: 0.94em;
   }
-  .career h2 {
-    margin-top: 70px;
-    font-size: clamp(38px, 4vw, 64px);
+  ul {
+    display: none;
   }
-  .stack h3 {
-    font-size: 25px;
-  }
-  .stack span {
-    gap: 9px;
-    font-weight: 600;
-  }
-  .stack span:hover {
-    color: #bc3500;
-  }
-  @media (max-width: 800px) {
-    .job,
-    .stack {
-      grid-template-columns: 1fr;
+  @media screen and (max-height: 740px), screen and (max-width: 1050px) {
+    .cv {
+      --space: 1.3svh;
+      font-size: 14px;
+      column-gap: 3vw;
     }
-    .career h1 {
-      font-size: min(14vw, 80px);
+    .history span {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 760px) {
+    .cv {
+      display: block;
+      font-size: clamp(12px, 1.85svh, 16px);
+      --space: 1.2svh;
+      line-height: 1.3;
+    }
+    .bio {
+      display: block;
+    }
+    .bio div {
+      margin-top: 5px;
+    }
+    h1 {
+      font-size: clamp(23px, 6.8vw, 36px);
+    }
+
+    #education {
+      border-top: 1px solid #93a691;
+    }
+    #education br {
+      display: block;
+    }
+    #education br:after {
+      content: " ";
+    }
+    #education small {
+      float: right;
+    }
+    .cv h3,
+    .cv aside h2 {
+      font-size: 1em;
+    }
+    .cv .company img {
+      width: 100%;
+    }
+  }
+  @media screen and (max-height: 620px) {
+    .cv {
+      --space: 1svh;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+    .cv h1 {
+      font-size: 21px;
+    }
+    .bio > p {
+      display: none;
+    }
+
+    :global(body:has(.cv) > header) {
+      height: 40px;
+    }
+  }
+  @media screen and (orientation: landscape) and (max-height: 510px) {
+    .cv {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .history {
+      display: contents;
+    }
+    .history section {
+      display: block;
+      border: 0;
+    }
+    .cv .company img {
+      width: 70px;
+    }
+    .bio {
+      display: flex;
+      justify-content: space-between;
+    }
+    aside {
+      grid-column: 1/-1;
+      border-top: 1px solid #93a691;
+    }
+    #education {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+    }
+    #education br {
+      display: block;
+    }
+    .bio div {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: 761px) and (min-height: 630px) {
+    .cv {
+      min-height: 81svh;
+      grid-template-rows: auto 1fr;
+    }
+    .history section {
+      align-content: center;
+    }
+    aside {
+      align-self: center;
+    }
+  }
+  @media screen and (min-width: 1051px) and (min-height: 680px) {
+    .history span {
+      display: inline;
+    }
+    .cv {
+      font-size: clamp(14px, min(1.22vw, 2.1svh), 20px);
+    }
+  }
+  @media screen and (max-width: 760px) and (min-height: 640px) {
+    .history section {
+      padding-block: 1.8svh;
+    }
+    .bio div {
+      font-size: 13px;
+    }
+    #education small {
+      float: none;
+    }
+  }
+  :global(html:has(.cv)) {
+    background: #f5faf8;
+  }
+  .kit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1em;
+    margin-top: 0.32em;
+    font-size: 0.94em;
+  }
+  .kit span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36em;
+  }
+  .kit svg {
+    width: 1.24em;
+    height: 1.24em;
+  }
+  .cv .history h3 {
+    font-size: clamp(1.13em, 1.62vw, 1.48em);
+    line-height: 1.12;
+    margin-top: 4px;
+  }
+  .cv small {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.87em;
+  }
+  @media (min-height: 511px), print {
+    .history section {
+      position: relative;
+    }
+    .history section::before,
+    .history section::after {
+      content: "";
+      position: absolute;
+      left: 22.5%;
+      background: #799a85;
+    }
+    .history section::before {
+      width: 2px;
+      top: 0;
+      bottom: 0;
+    }
+    .history section::after {
+      width: 10px;
+      height: 10px;
+      top: var(--space);
+      transform: translate(-4px, 5px);
+      background: #163c2c;
+      outline: 3px solid #f5faf8;
+    }
+    .history section:first-child::before {
+      top: var(--space);
+    }
+    .history section:last-child::before {
+      bottom: auto;
+      height: calc(var(--space) + 7px);
+    }
+    .history section:first-child::after {
+      background: #45843d;
+    }
+    .history section {
+      align-content: start;
+    }
+    .history {
+      justify-content: space-evenly;
+      padding-top: 1svh;
+    }
+    .cv .company img {
+      object-position: left top;
+    }
+  }
+  @media screen and (min-width: 761px) {
+    #tools {
+      gap: clamp(6px, 1.25svh, 16px);
+    }
+    .cv aside {
+      align-self: start;
+      padding-top: 1svh;
+    }
+    .cv aside h3 {
+      font-size: 1em;
+    }
+  }
+  @media screen and (min-width: 761px) and (max-height: 820px) {
+    .cv aside {
+      font-size: 14px;
+    }
+    .kit {
+      gap: 4px 10px;
+    }
+    #tools {
+      gap: 7px;
+    }
+    aside section {
+      padding: 10px 0;
+    }
+  }
+  @media screen and (max-width: 1000px) and (max-height: 820px) {
+    .cv aside {
+      font-size: 12px;
+    }
+  }
+  .kit-title,
+  .history .brief {
+    display: none;
+  }
+  @media screen and (max-width: 760px), screen and (max-height: 620px) {
+    #tools {
+      display: grid;
+      gap: 0.55em;
+      font-size: clamp(11px, 1.5svh, 14px);
+      padding: 1svh 0;
+    }
+    #tools > div {
+      display: grid;
+      grid-template-columns: 28% 1fr;
+      gap: 6px;
+      align-items: start;
+    }
+    #tools h3 {
+      font-size: 1em;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .kit {
+      gap: 3px 8px;
+      margin: 0;
+      font-size: 1em;
+    }
+    .kit span {
+      gap: 3px;
+    }
+    .kit svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+    .history p:not(.brief) {
+      display: none;
+    }
+    .history .brief {
+      display: block;
+    }
+    .history section {
+      padding-block: var(--space);
+    }
+    .cv {
+      --space: 1.1svh;
+    }
+    .kit span {
+      white-space: nowrap;
+    }
+  }
+  @media screen and (max-height: 700px) {
+    .cv {
+      --space: 5px;
+    }
+    #tools {
+      gap: 4px 9px;
+    }
+    .history p {
+      margin-top: 2px;
+    }
+    #education small {
+      float: right;
+    }
+  }
+  @media screen and (max-height: 620px) and (min-width: 761px) {
+    .cv {
+      grid-template-columns: 1.55fr 1fr;
+    }
+  }
+  @media screen and (max-height: 510px) and (orientation: landscape) {
+    .cv {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #education small {
+      float: none;
+    }
+    #tools {
+      font-size: 11px;
+    }
+  }
+  @media screen and (max-height: 510px) and (orientation: landscape) {
+    #tools {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    #tools > div {
+      display: block;
+    }
+    .kit {
+      gap: 2px 5px;
+    }
+  }
+  @media screen and (max-width: 760px), screen and (max-height: 620px) {
+    #tools h3 span {
+      display: none;
+    }
+    .cv {
+      --space: clamp(3px, 0.72svh, 7px);
+    }
+    .history {
+      padding-top: 0;
+    }
+    #education small {
+      float: right;
+    }
+    #tools {
+      padding-block: 5px;
+      line-height: 1.18;
+    }
+  }
+  @media screen and (max-width: 760px) and (min-height: 511px) {
+    .cv {
+      font-size: clamp(12px, 1.77svh, 16px);
+    }
+    :global(body:has(.cv) > header) {
+      height: clamp(40px, 6.6svh, 60px);
+    }
+  }
+  @media screen and (max-height: 350px) {
+    #tools {
+      font-size: 10px;
+    }
+    #education {
+      padding: 1px 0;
+    }
+    .cv .company img {
+      width: 58px;
     }
   }
   @media print {
-    :global(header),
-    :global(footer),
-    button,
-    .textlink {
-      display: none;
-    }
-    :global(html) {
-      background: white;
-    }
-    .career {
-      padding: 0;
-    }
-    .career h1 {
-      max-width: none;
-      font-size: 26pt;
-      margin: 6pt 0;
-    }
-    .career h2 {
-      font-size: 15pt;
-      margin: 10pt 0 3pt;
-    }
-    .career h3 {
+    .cv .history h3 {
       font-size: 12pt;
     }
-    .career p,
-    .career li,
-    .career b,
-    .contacts,
-    .stack,
-    small {
-      font-size: 9pt;
-      margin: 2pt 0;
-      line-height: 1.3;
+    .kit {
+      font-size: 8pt;
     }
-    .career li {
-      margin-left: 12pt;
+    .history {
+      padding: 0;
     }
-    .job,
-    .stack {
-      grid-template-columns: 26% 1fr;
-      gap: 10pt;
-      padding: 5pt 0;
+    .history section {
+      gap: 7%;
+    }
+
+    :global(body:has(.cv) > header) {
+      display: none;
+    }
+    .cv {
+      display: block;
+      width: 100%;
+      font-size: 10pt;
+      --space: 8pt;
+    }
+    .history section {
+      display: grid;
       break-inside: avoid;
     }
-    .stack div,
-    .contacts {
-      gap: 4pt 10pt;
-    }
-    svg {
+    .history p {
       display: none;
+    }
+    ul {
+      display: block;
+      margin: 4pt 0;
+    }
+    li + li {
+      margin-top: 2pt;
+    }
+    #tools {
+      grid-template-columns: 1fr 1fr;
+    }
+    h1 {
+      font-size: 22pt;
     }
   }
 </style>

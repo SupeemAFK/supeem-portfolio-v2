@@ -2,7 +2,6 @@
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../styles/global.css";
-import { siGithub } from "simple-icons";
 const { pageTitle = "Supeem — Peemmapat Sripongsai" } = Astro.props;
 ---
 
@@ -13,49 +12,39 @@ const { pageTitle = "Supeem — Peemmapat Sripongsai" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Peemmapat Sripongsai (Supeem), software engineer in Bangkok. Products, distributed systems, infrastructure and indie games."
+      content="Peemmapat Sripongsai, software engineer in Bangkok. Full-stack products, distributed systems and infrastructure."
     />
     <link rel="icon" href="/mark.svg" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <header>
-      <a href="/" class="brand">
-        <img width="29" height="29" src="/mark.svg" alt="" />
-        Supeem
-      </a>
-      <nav aria-label="Main">
-        <a href="/#story">Story</a>
-        <a
-          href="/career/"
-          aria-current={
-            Astro.url.pathname.startsWith("/career") ? "page" : undefined
-          }
+      <a class="brand" href="/" aria-label="Supeem home">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
         >
-          Career
-        </a>
-        <a href="/#projects">Projects</a>
-        <a href="/#afk">AFK</a>
+          <path d="M0 4h7v2h4v4h2V5h3V2h8v6h-3v3h-5v2h-3v9h-3v-9H5v-2H2V8H0z" />
+        </svg>
+        <span>Supeem</span>
+      </a>
+      <nav>
+        <a href="/#tools">Tools</a>
+        <a href="/#career">Career</a>
+        <a href="/#work">Projects</a>
+        <a href="/#afk">After hours</a>
       </nav>
-      <div class="actions">
-        <a aria-label="GitHub" href="https://github.com/SupeemAFK">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
-            <path d={siGithub.path} />
-          </svg>
-        </a>
-        <a href="mailto:peemlomsak@gmail.com" class="button">
-          Get in touch ↗
-        </a>
-      </div>
+      <a
+        class="resume-link"
+        href="/career/"
+        aria-current={Astro.url.pathname === "/career/" ? "page" : undefined}
+      >
+        Résumé
+      </a>
     </header>
     <slot />
-    <footer>
-      <a class="brand" href="/">
-        <img width="24" height="24" src="/mark.svg" alt="" />
-        Supeem
-      </a>
-      <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com ↗</a>
-      <a href="#">Back to top ↑</a>
-    </footer>
   </body>
 </html>

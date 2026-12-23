@@ -1,191 +1,237 @@
 ---
-import Frames from "../components/Frames.astro";
-import Hero from "../components/Hero";
 import Layout from "../layouts/Layout.astro";
-import Cluster from "../components/Cluster";
-const games = [
-  "Seub",
-  "CyberMod 2077",
-  "Agent False Protocol",
-  "The Alchemist's Alchemy",
+import { jobs, stack, projects, games } from "../content";
+const stories = [
+  "Tap a rack to move its workloads",
+  "Tap to race the trains or drag to rewind",
+  "Hold the stream and drag to make waves",
+];
+const experiments = [
+  "Hold to gather the camp fireflies",
+  "Drag a paw to pose the cat",
+  "Drag between tracks to choose a cart",
+];
+const outcomes = [
+  [
+    "≈19 billion",
+    "Kafka messages in ten days",
+    "How do you spot a stall?",
+    "At Agoda, a consumer could stop making progress even when messages kept arriving. I added metrics to our Go consumers and built Grafana alerts for exactly that gap.",
+  ],
+  [
+    "20 → 8 min",
+    "Service template validation",
+    "Waiting for a new service",
+    "Validating a Kotlin service template took 20 minutes. Switching from FreeMarker to Copier cut it to eight. I compared our defaults with the C# and ASP.NET template and tracked pipeline stability in GitLab CI.",
+  ],
+  [
+    "7 nodes",
+    "Kubernetes on Proxmox",
+    "What if one goes offline?",
+    "At Opsta I set up seven machines as one RKE2 cluster. I used shell scripts and Helm to install monitoring, then tested how services behaved across the nodes.",
+  ],
 ];
 ---
 
 <Layout>
-  <main>
-    <section class="hero">
-      <Hero client:load />
-      <div class="intro">
-        <div class="mono">
-          <i></i> Peemmapat Sripongsai
+  <main class="home journey">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <section id="intro">
+      <div class="opening">
+        <div class="cover">
+          <div class="identity">
+            <h1>Supeem</h1>
+            <p>Peemmapat Sripongsai</p>
+            <p>Software Engineer</p>
+          </div>
+          <div class="train-track" aria-hidden="true"></div>
+          <div class="edge">
+            <span>Bangkok, TH</span>
+            <span>↓ &nbsp; Drag the train or scroll to depart</span>
+            <span>13°45′ N &nbsp;100°30′ E</span>
+          </div>
         </div>
-        <h1>SUPEEM</h1>
-        <p>
-          Software Engineer <span>/</span> Infrastructure &amp; Distributed
-          Systems
-        </p>
       </div>
-      <div class="base mono">
-        <span>
-          Bangkok, TH <time id="clock"></time>
-        </span>
-        <a href="#story">↓ Scroll to explore</a>
-        <button id="audio" aria-pressed="false">
-          <svg
-            viewBox="0 0 20 16"
-            width="20"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M2 6v4m4-7v10m4-13v16m4-12v8m4-6v4" />
-          </svg>{" "}
-          Sound <span>off</span>
-        </button>
+      <div id="story" class="origin">
+        <h2>I just wanted more FPS.</h2>
+        <div class="memory first">
+          <small>Age 11 &nbsp; / &nbsp; Hardware</small>
+          <p>
+            Rust and ARK barely ran on my PC. I learned enough about parts to
+            talk upgrades with the guy at the computer shop. Convincing my
+            parents was harder.
+          </p>
+        </div>
+        <div
+          class="silicon"
+          data-hint="Tap or drag to drop blocks"
+          aria-hidden="true"
+        ></div>
+        <div class="memory second">
+          <small>Age 12 &nbsp; / &nbsp; Mods</small>
+          <p>
+            Then I tried modding Minecraft. Once I could change the game, I
+            wanted to know what else I could make.
+          </p>
+        </div>
+        <p class="turn">
+          By sixteen I’d found my thing. I wanted to write the software people
+          use, all the way down to the systems that keep it running.
+        </p>
       </div>
     </section>
-    <article id="story">
-      <section class="spread">
-        <div>
-          <small>01 / Origin</small>
-          <h2>It started with terrible FPS.</h2>
-          <Frames />
-        </div>
-        <div>
-          <p>
-            At eleven, I wanted Rust and ARK to run better. I read up on PC
-            parts, made my case to my parents and talked through upgrades with
-            the hardware seller myself.
-          </p>
-          <p>
-            At twelve I tried modding Minecraft. By sixteen I was writing code
-            in earnest. These days I’m Peem, a software engineer in Bangkok
-            building products and the infrastructure behind them.
-          </p>
-          <a class="textlink" href="/career/">
-            Explore my career ↗
-          </a>
-        </div>
-      </section>
-      <section class="system">
-        <small>02 / Infrastructure at Agoda</small>
-        <h2>19 billion messages.</h2>
-        <p>
-          That’s how many Kafka messages the Go consumers I instrumented
-          received in ten days. One question behind my dashboards was simple.
-          How do you spot a consumer that’s alive but doing no work?
-        </p>
-        <Cluster client:load />
-      </section>
-      <section id="projects">
-        <small>03 / Selected projects</small>
-        <h2>On the other end, a person.</h2>
-        {[
-          [
-            "Quevo",
-            "One operator, two simultaneous requests. I’m interested in how a database can enforce a single active ticket across queues.",
-            "SupeemAFK/Quevo",
-            "Go / PostgreSQL",
-          ],
-          [
-            "ComCamp36",
-            "Built the registration flow for 2,000+ users, from the database schema to the form applicants filled out.",
-            "cpe-kmutt-student/comcamp36",
-            "Next.js / NestJS",
-          ],
-          [
-            "EduMotion",
-            "Built a real-time classroom interface with a separate gesture analysis service. Second runner-up at the 2025 National Software Contest.",
-            "SupeemAFK/EdumotionMonorepo",
-            "WebRTC / FastAPI",
-          ],
-        ].map(([name, desc, repo, tools]) => (
-          <a class="project" href={"https://github.com/" + repo}>
-            <div>
-              <h3>{name} ↗</h3>
-              <small>{tools}</small>
+    <section id="tools">
+      <h2>My toolbox</h2>
+      <div class="bench">
+        {stack.map(([category, icons]) => (
+          <div class="family">
+            <h3>{category}</h3>
+            <div class="tools">
+              {icons.map((icon) => (
+                <span
+                  class="node"
+                  data-tool={icon.title}
+                  tabindex="0"
+                  role="button"
+                  aria-label={`Pour pixels from ${icon.title}`}
+                >
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    aria-hidden="true"
+                  >
+                    <path d={icon.path} />
+                  </svg>
+                  {icon.title}
+                </span>
+              ))}
             </div>
-            <p>{desc}</p>
-          </a>
+          </div>
         ))}
-      </section>
-      <section id="afk" class="spread">
-        <div>
-          <small>04 / After hours</small>
-          <h2 style="font-size:clamp(42px,6vw,92px)">
-            Supeem
-            <wbr />
-            AFK
-          </h2>
-          <p>
-            Peem plus a little wordplay on Supreme became my gaming handle. I
-            still play, watch anime and make indie games for fun.
-          </p>
-        </div>
-        <div>
-          {games.map((game) => (
-            <a
-              class="game"
-              href={
-                "https://supeemafk.itch.io/" +
-                game.toLowerCase().replace("'", "").replaceAll(" ", "-")
-              }
-            >
-              {game} ↗
+      </div>
+      <div class="sand">
+        <canvas aria-hidden="true"></canvas>
+        <small>
+          Hold a tool to pour pixels. Drag through the hills to dig.
+        </small>
+      </div>
+    </section>
+    <section id="career">
+      <div class="heading">
+        <h2>From Opsta to Agoda</h2>
+        <a class="resume-link" href="/career/">
+          Résumé timeline
+        </a>
+      </div>
+      <div class="jobs">
+        {[...jobs].reverse().map((job) => {
+          const i = jobs.indexOf(job);
+          const [company, role, date] = job;
+          return (
+            <article id={["infra", "fullstack", "opsta"][i]}>
+              <div
+                class="stage"
+                data-hint={stories[2 - i]}
+                aria-hidden="true"
+              ></div>
+              <div class="work-story">
+                <div class="role">
+                  <h3>{outcomes[i][2]}</h3>
+                  <small>{date}</small>
+                  <img
+                    src={"/" + company.toLowerCase() + ".svg#night"}
+                    alt={company}
+                  />
+                  <p class="job-role">{role}</p>
+                </div>
+                <div class="impact">
+                  <strong>{outcomes[i][0]}</strong>
+                  <b>{outcomes[i][1]}</b>
+                  <p>{outcomes[i][3]}</p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div class="degree" id="education">
+        <span>KMUTT &nbsp; / &nbsp; B.Eng. Computer Engineering</span>
+        <span>Petchra Pra Jom Klao Scholar / GPA 3.71</span>
+        <span>Expected Aug 2028</span>
+      </div>
+    </section>
+    <section id="work">
+      <div class="heading">
+        <h2>Projects</h2>
+        <a href="https://github.com/SupeemAFK">GitHub</a>
+      </div>
+      <div class="exhibits">
+        {projects.map(([title, tools, description, link], i) => (
+          <article id={title.toLowerCase()}>
+            <div
+              class="stage"
+              data-hint={experiments[i]}
+              aria-hidden="true"
+            ></div>
+            <h3>
+              <a href={"https://github.com/" + link}>{title}</a>
+            </h3>
+            <b>{tools}</b>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section id="afk">
+      <div
+        class="portrait-area"
+        data-hint="Drag to plant flowers and stir the wind"
+        aria-hidden="true"
+      ></div>
+      <div class="after">
+        <small>After hours</small>
+        <h2>SupeemAFK</h2>
+        <p>
+          At eleven I was asking my parents for better hardware to play games.
+          Now you can play mine.
+        </p>
+        <p>
+          I’m Peem. I borrowed a few letters from Supreme for my gaming handle,
+          and it stuck. Between anime, movies and a lot of gacha games, I make
+          little worlds in Unity under the same name.
+        </p>
+        <div class="games">
+          {games.map(([title, desc, url]) => (
+            <a class="game" href={"https://supeemafk.itch.io/" + url}>
+              <span>{title}</span>
+              <p>{desc}</p>
             </a>
           ))}
         </div>
-      </section>
-      <section>
-        <small>05 / Next</small>
-        <h2>What I’m after</h2>
-        <p>
-          I want to build products people rely on and stay close to the hard
-          problems underneath them. If that sounds like your team, I’d love to
-          hear what you’re building.
-        </p>
-        <a class="textlink" href="mailto:peemlomsak@gmail.com">
-          Get in touch ↗
-        </a>
-      </section>
-    </article>
+      </div>
+      <footer id="contact">
+        <div class="closing">
+          <h2>What’s next?</h2>
+          <p>
+            I want to build products people around the world can rely on. I like
+            being close enough to the interface to see what slows someone down,
+            and deep enough in the system to fix it.
+          </p>
+        </div>
+        <div class="links">
+          <a href="mailto:peemlomsak@gmail.com">peemlomsak@gmail.com</a>
+          <a href="https://github.com/SupeemAFK">GitHub</a>
+          <a href="https://supeemafk.itch.io/">itch.io</a>
+          <a href="#intro">Back to top ↑</a>
+        </div>
+      </footer>
+    </section>
   </main>
+  <script>
+    import "../components/world";
+    import "../components/chapter-art";
+  </script>
 </Layout>
-<script>
-  const clock = document.querySelector("time")!;
-  function update() {
-    clock.textContent = new Date().toLocaleTimeString("en-GB", {
-      timeZone: "Asia/Bangkok",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }
-  update();
-  setInterval(update, 10000);
-  const sound = document.querySelector("#audio")!;
-  let audio: AudioContext | undefined;
-  sound.addEventListener("click", async () => {
-    if (audio) {
-      await audio.close();
-      audio = undefined;
-    } else {
-      audio = new AudioContext();
-      for (const hz of [110, 165, 220, 329.63]) {
-        const osc = audio.createOscillator(),
-          gain = audio.createGain();
-        osc.frequency.value = hz;
-        gain.gain.setValueAtTime(0, audio.currentTime);
-        gain.gain.linearRampToValueAtTime(0.025, audio.currentTime + 0.5);
-        const wave = audio.createOscillator(),
-          amount = audio.createGain();
-        wave.frequency.value = hz / 1200;
-        amount.gain.value = 0.012;
-        wave.connect(amount).connect(gain.gain);
-        wave.start();
-        osc.connect(gain).connect(audio.destination);
-        osc.start();
-      }
-    }
-    sound.setAttribute("aria-pressed", String(!!audio));
-    sound.querySelector("span")!.textContent = audio ? "on" : "off";
-  });
-</script>
