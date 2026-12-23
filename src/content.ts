@@ -101,7 +101,6 @@ export const projects = [
   ],
 ];
 export const games = [
-  ["Seub", "A Unity game for browsers and Windows.", "seub"],
   ["A Memory Of Eidolon", "Published on itch.io.", "a-memory-of-eidolon"],
   ["Please Don't Melt", "Simulation game.", "please-dont-melt"],
   ["Swifting Blades", "Action game.", "swifting-blades"],

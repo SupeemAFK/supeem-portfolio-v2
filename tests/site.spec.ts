@@ -35,7 +35,7 @@ test("the entire story is available in order without controls", async ({
     await section.evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(section).toBeInViewport();
   }
-  await expect(page.locator("a.game")).toHaveCount(7);
+  await expect(page.locator("a.game")).toHaveCount(6);
   await expect(page.locator(".tools svg")).toHaveCount(23);
   await page.evaluate(() => scrollTo(0, 0));
   await expect(page.locator(".cover")).toHaveCSS("opacity", "1");
